@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="none">
+  <defs>
+    <path id="fir" d="M0 0l-10 33 5-3-12 28 8-4-14 29 11-5-16 31 25-7v18h6v-18l25 7-16-31 11 5-14-29 8 4L5 30l5 3Z"/>
+    <g id="grove">
+      <use href="#fir" transform="translate(0 36) scale(.7)"/>
+      <use href="#fir" x="29"/>
+      <use href="#fir" transform="translate(61 48) scale(.6)"/>
+      <use href="#fir" transform="translate(82 24) scale(.8)"/>
+    </g>
+  </defs>
+  <path fill="#d4dcb7" d="M0 50Q120 114 250 105T550 127T800 103T1130 119Q1270 120 1440 47V160H0"/>
+  <path fill="#9bc1a5" d="M0 98Q180 77 370 131T780 138T1120 97T1440 70V160H0"/>
+  <g fill="#68a596">
+    <use href="#grove" transform="translate(90 60) scale(.6)"/>
+    <use href="#grove" transform="translate(1220 61) scale(.55)"/>
+    <path d="M0 87Q160 120 385 150T780 149Q915 122 1100 126T1440 73V160H0"/>
+  </g>
+  <g fill="#326b5d">
+    <use href="#grove" transform="translate(6 7)"/>
+    <use href="#grove" transform="translate(95 83) scale(.5)"/>
+    <use href="#grove" transform="translate(1440 0) scale(-1 1)"/>
+    <use href="#grove" transform="translate(1333 55) scale(-.7 .7)"/>
+    <path d="M0 91Q175 154 435 160H920Q1250 140 1440 85V160H0"/>
+  </g>
+</svg>
