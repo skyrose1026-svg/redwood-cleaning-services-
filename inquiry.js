@@ -1,54 +1,34 @@
-const quote = document.querySelector('#quote');
-const fields = quote.elements;
-
-function showError(field, invalid) {
-  document.getElementById(field.id + '-error').hidden = !invalid;
-  field.setAttribute('aria-invalid', String(invalid));
-}
+const inquiry = document.querySelector('#inquiry');
+const fields = inquiry.elements;
 
 for (const link of document.querySelectorAll('[data-service]')) {
   link.addEventListener('click', () => {
     fields.service.value = link.dataset.service;
-    showError(fields.service, false);
   });
 }
 
-quote.addEventListener('input', ({ target }) => {
-  if (target.required && target.value.trim()) showError(target, false);
-});
-
-quote.addEventListener('submit', event => {
+inquiry.addEventListener('submit', event => {
   event.preventDefault();
-  let firstInvalid;
-  for (const field of quote.querySelectorAll('[required]')) {
-    const invalid = !field.value.trim();
-    showError(field, invalid);
-    if (invalid && !firstInvalid) firstInvalid = field;
-  }
-  if (firstInvalid) {
-    firstInvalid.focus();
-    return;
-  }
-
+  const topics = {
+    'Appointment change': 'I’d like to discuss changing an upcoming appointment.',
+    'Cleaning preferences': 'I’d like to share my cleaning preferences for our next visit.',
+    'Additional service': 'Could we discuss adding a service to my next visit?',
+    'General question': 'I have a question about cleaning.',
+    'New client inquiry': 'I’m interested in learning more about your cleaning services.'
+  };
+  const topic = fields.topic.value;
   const message = fields.message.value.trim();
-  const body = [
-    'Hi Fern,',
-    '',
-    'Could you let me know your pricing and availability?',
-    'Town: ' + fields.town.value.trim(),
-    'Service: ' + fields.service.value,
-    'Preferred frequency: ' + fields.frequency.value,
-    '',
-    ...(message ? [message, ''] : []),
-    'Thank you,',
-    fields.customer.value.trim()
-  ].join('\n').replace(/\n/g, '\r\n');
+  const lines = ['Hi Fern,', '', topics[topic]];
+  if (fields.service.value) lines.push('Service: ' + fields.service.value);
+  if (message) lines.push('', message);
+  lines.push('', 'Thank you!');
 
-  // Keep all customer text inside the encoded body, never in email headers.
+  // Keep free text in the body and use only the selected topic as the subject.
   const draft = document.createElement('a');
-  draft.href = 'mailto:redwoodcleaningservice@gmail.com?subject=Cleaning%20quote%20inquiry&body=' +
-    encodeURIComponent(body);
+  const body = lines.join('\n').replace(/\n/g, '\r\n');
+  draft.href = 'mailto:redwoodcleaningservice@gmail.com?subject=' +
+    encodeURIComponent(topic) + '&body=' + encodeURIComponent(body);
   draft.click();
 });
 
-quote.hidden = false;
+inquiry.hidden = false;
