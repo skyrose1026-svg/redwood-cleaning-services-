@@ -18,7 +18,7 @@ inquiry.addEventListener('submit', event => {
   };
   const topic = fields.topic.value;
   const message = fields.message.value.trim();
-  const lines = ['Hi Fern,', '', topics[topic]];
+  const lines = ['Hello Redwood Cleaning team,', '', topics[topic]];
   if (fields.service.value) lines.push('Service: ' + fields.service.value);
   if (message) lines.push('', message);
   lines.push('', 'Thank you!');
